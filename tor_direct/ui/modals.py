@@ -57,11 +57,11 @@ class AddContactModal(ModalScreen[str | None]):
         self.dismiss(None)
 
     def _show_error(self) -> None:
-        err = self.query_one("#hint-error", Static)
-        err.add_class("visible")
-        inp = self.query_one("#onion-input", Input)
-        inp.value = ""
-        self.set_timer(0.4, lambda: err.remove_class("visible"))
+        self.query_one("#hint-error", Static).add_class("visible")
+
+    def on_input_changed(self, event: Input.Changed) -> None:
+        if event.input.id == "onion-input":
+            self.query_one("#hint-error", Static).remove_class("visible")
 
     def on_input_submitted(self, event: Input.Submitted) -> None:
         raw = event.value.strip()
